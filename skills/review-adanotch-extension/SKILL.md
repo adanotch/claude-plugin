@@ -1,13 +1,13 @@
 ---
 name: review-adanotch-extension
 description: >
-  This skill should be used when the user wants an existing Adanotch extension checked, fixed up or shipped: "review
+  This skill should be used when the user wants an existing Adanotch extension checked, fixed up or released: "review
   my Adanotch extension", "eklentimi incele", "is this extension ready to publish", "why does the lint check warn",
   "my extension gets stopped", "package as .adanotchext", "yayına hazırla",
   "/review-adanotch-extension". It audits manifest, permissions, view, runtime limits, compatibility, privacy and
   tests, fixes what the user approves, and produces the `.adanotchext` package.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Review and package an Adanotch extension
@@ -16,11 +16,11 @@ Load the `adanotch-extension-api` skill first; judge everything against it. Repl
 
 ## 1. Read the project
 
-Read `manifest.json`, `package.json`, both `tsconfig.json` files and every file under `src/` and `test/`. Note the
-`@adanotch/kit` version in `package.json`; if it is newer than 0.4.x, say the API reference may be behind.
+Read `manifest.json`, `package.json`, both `tsconfig.json` files and every file under `src/` and `test/`. This
+review follows kit 0.4.x; when the project targets a later kit, say so in the report.
 
-When the project is already set up (its dependencies folder exists) and a shell is available, run the project's
-own `typecheck`, `test` and `build` scripts and keep the output for the report.
+When a shell is available, run the project's own `typecheck`, `test` and `build` scripts and keep the output for
+the report.
 
 Do not add packages or tools to make them run. When they can't run, ask the user to run them, together with the
 `lint` script (Adanotch's own check), and to share the output.

@@ -6,7 +6,7 @@ description: >
   .adanotchext", "make a notch extension for …", "/new-adanotch-extension". It turns the idea into the source files
   of a TypeScript extension project (manifest, src/index.ts, tests, package.json, tsconfig) with tests.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Create a new Adanotch extension
@@ -32,8 +32,8 @@ Settle these before writing files, with one short round of questions at most:
 - **What the user can do**: buttons, toggles, text input, list rows.
 - **Settings** the user should control, and whether a private value such as an access key for a web service is
   needed (a setting of type `"secret"`).
-- **Oldest Adanotch to support**. Default to the current kit's features only when the user targets the latest app;
-  otherwise avoid `alert`, `card`, `iconBadge`, newer pet poses and `notify.banner` (or feature-detect them).
+- **Oldest Adanotch version to support**. Use the full API only when the user targets the latest version;
+  otherwise avoid `alert`, `card`, `iconBadge`, later pet poses and `notify.banner` (or feature-detect them).
 
 Then propose, in one compact block, and continue unless the user objects:
 
@@ -46,13 +46,12 @@ Then propose, in one compact block, and continue unless the user objects:
 
 ## 2. Write the project files
 
-If the user already created a project folder (for example with Adanotch's own project command), edit its files in
-place. Otherwise write these files, modelled on `references/water-example.md`:
+If the user already has a project folder, edit its files in place. Otherwise write these files, modelled on `references/water-example.md`:
 
 | File | Content |
 | --- | --- |
-| `manifest.json` | all required fields, `main: "dist/index.js"`, `adanotchVersion: ">=0.1.0"` (or newer when newer APIs are used) |
-| `package.json` | as described in the example: module type, private, the seven scripts, and the kit, a bundler, TypeScript and Node's types as dev dependencies |
+| `manifest.json` | all required fields, `main: "dist/index.js"`, `adanotchVersion: ">=0.1.0"` (or later when later APIs are used) |
+| `package.json` | as described in the example: module type, private, the seven scripts |
 | `tsconfig.json` | `"types": ["@adanotch/kit"]`, `lib: ["ES2020"]`, `strict`, `noEmit`, `isolatedModules`, `include: ["src"]` |
 | `test/tsconfig.json` | `"types": ["node"]`, `NodeNext`, `allowImportingTsExtensions`, `include: ["."]` |
 | `src/index.ts` | typed `Settings`, one `AdanotchKit.activity<Settings>({...})` call |
@@ -75,11 +74,8 @@ compact to one or two small nodes.
 
 ## 3. Check
 
-When the project is already set up on the user's Mac (its dependencies folder exists) and a shell is available,
-run the project's own `typecheck`, `test` and `build` scripts and fix every error before saying the extension is
-ready.
-
-When it is not set up, leave that to the user: ask them to set it up and run those three scripts, and offer to fix
+When a shell is available, run the project's own `typecheck`, `test` and `build` scripts and fix every error
+before saying the extension is ready. When they can't run, ask the user to run them and share the output, and fix
 whatever fails.
 
 ## 4. Hand over

@@ -62,7 +62,7 @@ Types used below: `Tone = "default" | "secondary" | "accent" | "success" | "warn
 Since 0.1.0: `idle dance sad sleep happy surprised exhausted loved recording posing celebrating dizzy melting yawning
 nightShift alert zen searching`.
 
-Newer (an older app **rejects the whole view**): `pluggedIn charging fullBattery unplugged thinking reading coding
+Later (an earlier Adanotch version **rejects the whole view**): `pluggedIn charging fullBattery unplugged thinking reading coding
 approval team taskDone stuck hello goodbye eating proud rushing carrying stuffed cleaning typing stretching drinking
 birthday bayram anniversary`.
 

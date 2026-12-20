@@ -39,7 +39,7 @@
 - [ ] `open(url)` and `island.open()` are only called from `onAction` (user gesture within 10 s).
 - [ ] Banners ≤ 6/min, sounds ≤ 1/s, island activities ≤ 8 and hidden when done.
 - [ ] No DOM/Node APIs (`window`, `document`, `localStorage`, `process`, `Buffer`, `require`, WebSocket) and no library
-      dependency that needs them; bundle well under 1 MB.
+      code that needs them; bundle well under 1 MB.
 
 ## View
 
@@ -54,11 +54,11 @@
 
 ## Compatibility
 
-- [ ] Uses of `alert`, `card`, `iconBadge` or newer pet poses match `adanotchVersion` (an older app rejects the whole
+- [ ] Uses of `alert`, `card`, `iconBadge` or later pet poses match `adanotchVersion` (an earlier version rejects the whole
       view).
 - [ ] `notify.banner`, `notify.dismiss`, `island.open` feature-detected with `typeof … === "function"` when
       `adanotchVersion` predates them, with a `notify.island` fallback.
-- [ ] `@adanotch/kit` devDependency is current; no `@deprecated` API used (the editor strikes them through).
+- [ ] No `@deprecated` API used (the editor strikes them through).
 
 ## Privacy
 
@@ -70,7 +70,7 @@
 - [ ] `test/` exists and uses `loadExtension` from `@adanotch/kit/testing`.
 - [ ] Covered: first render, every action, settings change, HTTP error, `NetworkError`, `TimeoutError`, denied
       permission (`permissions: []`), subscribed events (`ext.emit`), timers (`ext.advance`), cached storage.
-- [ ] Tests pass on Node 22.18+ and don't hit the real network (every fetch mocked).
+- [ ] Tests pass and don't hit the real network (every fetch mocked).
 
 ## Package
 

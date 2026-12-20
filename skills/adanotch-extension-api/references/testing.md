@@ -1,7 +1,7 @@
 # Testing with `@adanotch/kit/testing`
 
 `loadExtension` bundles `src/index.ts` (IIFE, ES2020, inline source map, like the build script) and runs
-it under Node 22.18+ on Adanotch's own runtime. Adanotch's side is played by mocks and a fake clock.
+it under Node on Adanotch's own runtime. Adanotch's side is played by mocks and a fake clock.
 
 ```ts
 import assert from "node:assert/strict";

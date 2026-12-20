@@ -1,6 +1,6 @@
 # manifest.json
 
-The kit ships a JSON Schema of this file (`manifest.schema.json`) that editors can use for completion. Unknown keys
+The kit includes a JSON Schema of this file (`manifest.schema.json`) that editors can use for completion. Unknown keys
 are errors.
 
 ## Required fields
@@ -87,5 +87,5 @@ Adanotch's `lint` fails when code calls `secrets.get("x")` and no `secret` setti
 
 The project's `package` script (Adanotch's build command) zips `manifest.json`, the `main` script, the extension's icon image and `signature` (when
 present) — nothing else. The icon is optional: a square PNG image whose base name is `icon`, beside `manifest.json`.
-Source, tests and `node_modules` are not shipped. The bundle may be at most 4 MB (warning above 1 MB). Signed
+Source, tests and `node_modules` are not included. The bundle may be at most 4 MB (warning above 1 MB). Signed
 packages carry an Ed25519 signature over `SHA256(manifest.json) || SHA256(bundle)`.

@@ -30,22 +30,20 @@ with `console`.
 
 ## Version compatibility
 
-`adanotchVersion` in the manifest is the oldest Adanotch app the extension supports. Each `@adanotch/kit` release
-also names the oldest app that implements the API in its types.
+`adanotchVersion` in the manifest is the oldest Adanotch version the extension supports.
 
-| Added in | What | On an older app |
+| Available from | What | In an earlier Adanotch version |
 | --- | --- | --- |
 | kit 0.1.0 | Everything else in the API, 18 original pet poses | — |
 | kit 0.2.0 | Node types `alert`, `card`, `iconBadge` | **whole view rejected** |
 | kit 0.2.0 | Optional fields: badge `dot/live/icon/filled`, button `variant/size`, tabs `style`, textField `icon/hint/invalid`, picker `style: "segmented"` | ignored (safe) |
-| after 0.2.0 ("Unreleased" in the kit changelog, shipped with the new island design) | `notify.banner`, `notify.dismiss`, `island.open`, `island.show({ priority: "attention" })`, 25 new pet poses | APIs: `undefined` (feature-detect); poses: **whole view rejected** |
+| after kit 0.2.0, with the new island design | `notify.banner`, `notify.dismiss`, `island.open`, `island.show({ priority: "attention" })`, 25 later pet poses | APIs: `undefined` (feature-detect); poses: **whole view rejected** |
 
 Rules:
 
-1. If the extension uses `alert`, `card`, `iconBadge` or a newer pose, its `adanotchVersion` must be an app that ships
-   them; otherwise avoid them or build a fallback view.
-2. Feature-detect newer functions: `typeof AdanotchKit.notify.banner === "function"`,
+1. If the extension uses `alert`, `card`, `iconBadge` or a later pose, its `adanotchVersion` must cover them;
+   otherwise avoid them or build a fallback view.
+2. Feature-detect later functions: `typeof AdanotchKit.notify.banner === "function"`,
    `typeof AdanotchKit.island.open === "function"`.
 3. Remove deprecated manifest keys `triggers` and `priority`.
-4. When the user's project uses a newer `@adanotch/kit` than 0.4.x, tell the
-   user this reference may be behind and check uncertain API use with them.
+4. This reference describes kit 0.4.x. When a project targets a later kit, check uncertain API use with the user.

@@ -38,17 +38,17 @@ removes; Dates become strings; throws `QuotaExceededError` past 512 KB), `remove
 
 - `island.show({ id, compact?, expanded?, duration?, priority? })`: extra activities beside the notch (one per running
   timer, a toast…). Same `id` updates. ≤ 8 at a time. `duration` 1–60 s, else until `hide(id)`.
-  `priority: "attention"` (newer app) for something waiting on the user.
+  `priority: "attention"` (later Adanotch versions) for something waiting on the user.
 - `island.hide(id)`.
-- `island.open()` (newer app): opens the island on your card, **only within 10 s of the user using one of your
+- `island.open()` (later Adanotch versions): opens the island on your card, **only within 10 s of the user using one of your
   controls or banner buttons**.
 
 ## notify (`notifications`)
 
 - `notify.island({ text, icon?, tone?, duration?: 1–15 })`: short toast. Works on every app version.
-- `notify.banner({ id?, title (≤80), subtitle? (≤120), icon?, tone?, priority?: "news"|"normal", duration?: 2–30, buttons?: ≤2 × { label, action, value?, primary? } })` (newer app): banner under the notch with
+- `notify.banner({ id?, title (≤80), subtitle? (≤120), icon?, tone?, priority?: "news"|"normal", duration?: 2–30, buttons?: ≤2 × { label, action, value?, primary? } })` (later Adanotch versions): banner under the notch with
   the extension's name. ≤ 6 a minute. Without buttons a click opens your card. `news` waits during a Focus.
-- `notify.dismiss(id?)` (newer app).
+- `notify.dismiss(id?)` (later Adanotch versions).
 - Feature-detect: `if (typeof AdanotchKit.notify.banner === "function") … else AdanotchKit.notify.island(…)`.
 
 ## events

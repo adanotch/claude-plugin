@@ -7,7 +7,7 @@ description: >
   "AdanotchKit", "`@adanotch/kit`", "Adanotch live reload", "lint warning in Adanotch", "manifest.json permissions", "compact slot",
   "notch extension", "çentik eklentisi", "ui.list", "notify.banner", "island.show", "loadExtension".
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   kit-version: "0.4.x"
 ---
 
@@ -31,15 +31,14 @@ my-extension/
 ├── test/tsconfig.json   # "types": ["node"] for typechecking the tests
 ├── dist/index.js        # the build; what Adanotch runs
 ├── (icon image)         # optional; a square PNG in the folder root, packaged with the extension
-├── package.json         # dev dependencies: the kit, a bundler, TypeScript
+├── package.json         # the project's scripts
 └── tsconfig.json        # "types": ["@adanotch/kit"], "lib": ["ES2020"], "strict": true, "noEmit": true
 ```
 
 - `manifest.main` points at the built bundle (`dist/index.js` in the official template), never at the `.ts` file.
 - The build script bundles `src/index.ts` into `dist/index.js` as one IIFE for ES2020 with an inline source map (the
   test kit bundles the same way).
-- Projects created by Adanotch's own project command already follow this shape; edit them in place.
-- Node 22.18+ is required for the test kit (it runs `.ts` tests natively).
+- Edit an existing extension project in place.
 
 ## The lifecycle
 
@@ -124,7 +123,7 @@ the error classes: `references/kit-api.md`.
 
 ## Compatibility with older Adanotch versions
 
-Some nodes and APIs need a newer Adanotch app. An older app **rejects the whole view** that holds an unknown node type
+Some nodes and APIs exist only in later Adanotch versions. An earlier version **rejects the whole view** that holds an unknown node type
 (`alert`, `card`, `iconBadge`, and pet poses added after 0.1.0). Before using them, check the extension's
 `adanotchVersion` and feature-detect APIs (`typeof AdanotchKit.notify.banner === "function"`, else fall back to
 `notify.island`). Details: `references/limits-and-compat.md`.
@@ -138,10 +137,8 @@ each action, settings changes, network failures and missing permissions. API and
 
 ## What Claude does and what the user does
 
-Claude writes and edits the extension's files and, when the project is already set up, may run the project's own
-`typecheck`, `test` and `build` scripts. Claude does not add packages or tools to the user's Mac, fetch files,
-change Adanotch's preferences, or put an extension into Adanotch or run it there. Those steps stay with the user;
-point them to the project's scripts and Adanotch's documentation.
+Claude writes and edits the extension's files and may run the project's own `typecheck`, `test` and `build`
+scripts. Everything else on the user's Mac, and everything inside the Adanotch app, stays with the user.
 
 The project's scripts, for reference: `watch` rebuilds `dist/index.js` on save; `dev` is Adanotch's live reload and
 prints the extension's `console` output; `lint` is Adanotch's check of the manifest, bundle size and permission/host

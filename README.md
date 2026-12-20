@@ -9,7 +9,7 @@ Works in Claude Code (terminal) and the Claude desktop app.
 
 | Skill | Use it to |
 | --- | --- |
-| `adanotch-extension-api` | Loaded automatically whenever Claude works on extension code. The whole API: manifest and settings, the 14 permissions and their risk, all 32 view nodes and what fits beside the notch, events, storage, fetch, banners, test kit, runtime limits and which features need a newer Adanotch. |
+| `adanotch-extension-api` | Loaded automatically whenever Claude works on extension code. The whole API: manifest and settings, the 14 permissions and their risk, all 32 view nodes and what fits beside the notch, events, storage, fetch, banners, test kit, runtime limits and which features each Adanotch version supports. |
 | `new-adanotch-extension` | Turn an idea into the files of an extension project: manifest, `src/index.ts`, tests, `package.json`, `tsconfig.json`. Includes a complete, tested example extension, file by file. |
 | `review-adanotch-extension` | Audit an extension before release (manifest, least-privilege permissions, 200 ms turns, compact slot, version compatibility, privacy, tests), fix what you approve, and prepare the release. |
 
@@ -21,18 +21,6 @@ meeting", "review my Adanotch extension and package it".
 Nothing of its own. The plugin is three skills (Markdown instructions) and a Markdown example, and it sends no data
 anywhere.
 
-With these skills, Claude reads and writes files in the extension folder you point it at. When that project is
-already set up on your Mac, Claude may run the project's own typecheck, test and build scripts to check its work;
-the tests run with mocked answers and make no network requests. Claude does not add packages or tools to your Mac,
-fetch files, change Adanotch's preferences, or put extensions into Adanotch: those steps stay with you.
-
-## Requirements
-
-- Node 22.18+ for an extension project's tests, as `@adanotch/kit` requires
-- The Adanotch app, to try the extensions you write
-
-## Keeping it current
-
-The API reference mirrors `@adanotch/kit` 0.4.x. When the kit changes, update
-`skills/adanotch-extension-api/references/` from the kit's `types/`, `schema/manifest.schema.json` and
-`CHANGELOG.md`, and bump this plugin's version.
+With these skills, Claude reads and writes files in the extension folder you point it at, and may run that
+project's own typecheck, test and build scripts to check its work. The tests run with mocked answers and make no
+network requests. Claude does not change anything else on your Mac.

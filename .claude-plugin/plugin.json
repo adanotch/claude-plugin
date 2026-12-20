@@ -1,7 +1,7 @@
 {
   "name": "adanotch-extension-dev",
   "displayName": "Adanotch Extension Dev",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Write, test, review and package Adanotch extensions (TypeScript + @adanotch/kit) with Claude: the full extension API, a scaffold for new extensions and a pre-release review.",
   "author": {
     "name": "Berat Azgün"

@@ -2,8 +2,7 @@
 
 A complete small Adanotch extension that counts today's glasses of water. It asks for no permissions and makes no
 network requests. It shows typed settings, state kept in `storage` with a daily rollover, compact and expanded views,
-actions, commands from outside, and a test suite. With `@adanotch/kit` 0.4.1 its typecheck, test (9 tests) and build
-scripts pass.
+actions, commands from outside, and a test suite. Its typecheck, test (9 tests) and build scripts pass.
 
 Use it as a pattern for structure: a new extension gets its own id, permissions, views and tests. For an extension
 that needs data from a web service, add the `network:` permission and the error handling that
@@ -12,7 +11,7 @@ the last good result).
 
 ## `package.json`
 
-The same as the project Adanotch creates for a new extension:
+The usual Adanotch extension project file:
 
 - `name` (the folder's slug), `version` 0.1.0, `"private": true`, `"type": "module"`
 - scripts:
@@ -21,7 +20,6 @@ The same as the project Adanotch creates for a new extension:
   - `typecheck`: TypeScript on `src` (with `tsconfig.json`) and on `test` (with `test/tsconfig.json`), no output files
   - `test`: Node's built-in test runner on `test/**/*.test.ts`
   - `dev`, `lint`, `package`: Adanotch's own live reload, check and packaging, the last two after a build
-- dev dependencies: `@adanotch/kit` 0.4.1 or newer, the esbuild bundler, TypeScript, and Node's types
 
 ## `manifest.json`
 
