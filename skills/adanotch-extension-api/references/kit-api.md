@@ -7,7 +7,7 @@ All globals; nothing to import at runtime. Async calls return Promises.
 | Member | |
 | --- | --- |
 | `ctx.extensionID` | the manifest id |
-| `ctx.settings` | typed values of non-secret settings |
+| `ctx.settings` | typed values of the settings, except those of type `"secret"` |
 | `ctx.storage`, `ctx.network` | same as `AdanotchKit.storage` / `.network` |
 | `ctx.render(view)` | show now; passed keys replace, `null` removes, the rest stays |
 | `ctx.refresh()` | run `update()` again now (after the one in flight) |
@@ -31,7 +31,7 @@ removes; Dates become strings; throws `QuotaExceededError` past 512 KB), `remove
 - Available web APIs: `Headers`, `Response` (`text/json/arrayBuffer/bytes`), `URL`, `URLSearchParams`, `TextEncoder`,
   `TextDecoder`, `atob`, `btoa`, `performance.now`, `crypto.getRandomValues`, `crypto.randomUUID`, `structuredClone`
   (JSON-only), `setTimeout/setInterval` (≤ 200 timers, intervals ≥ 50 ms), `queueMicrotask`, `console` (to
-  Settings › Developer › Log and `adanotch dev`; 200 lines / 10 s, 2000 chars each). No `localStorage`, `document`,
+  Adanotch's developer log and its live reload; 200 lines / 10 s, 2000 chars each). No `localStorage`, `document`,
   `window`, `process`, `Buffer`, `require`, WebSocket or EventSource.
 
 ## island (no permission)
@@ -62,13 +62,13 @@ without the event's permission. `events.off(name, handler)`.
 | `battery.change` | battery.read | `BatteryState` |
 | `calendar.change` | calendar.read | `null` (read `calendar.events()` again) |
 | `reminders.change` | reminders.read | `null` |
-| `clipboard.change` | clipboard.read | `{ text \| null, kind: "text"\|"link"\|"color"\|"other", color?, sourceApp?: { id, name } }`. Concealed/transient copies (password managers) and excluded apps are never delivered. |
+| `clipboard.change` | clipboard.read | `{ text \| null, kind: "text"\|"link"\|"color"\|"other", color?, sourceApp?: { id, name } }`. Copies marked concealed or transient, and copies from apps the user excluded, are never delivered. |
 | `device.change` | devices.read (+ Connections or Device events module on) | `{ kind: "bluetooth"\|"network"\|"vpn"\|"display"\|"volume", action, name \| null, deviceKind?, interface?, width?, height? }` |
 | `timer.change` | timer.read (+ Timer module on) | `TimerState` |
 | `network.change` | — | `{ online }` |
 | `system.wake`, `system.sleep` | — | `null` |
 | `appearance.change` | — | `{ appearance: "light"\|"dark" }` |
-| `command` | — | `{ name, data }` from `adanotch ext <id> <name> [data]` or `adanotch://ext/<id>/<name>?data=…` (Shortcuts) |
+| `command` | — | `{ name, data }` sent from Adanotch's command line or a Shortcuts link to the extension |
 
 ## System data
 

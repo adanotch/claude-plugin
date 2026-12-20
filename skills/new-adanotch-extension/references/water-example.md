@@ -2,19 +2,31 @@
 
 A complete small Adanotch extension that counts today's glasses of water. It asks for no permissions and makes no
 network requests. It shows typed settings, state kept in `storage` with a daily rollover, compact and expanded views,
-actions, commands from outside, and a test suite. It passes `npm run typecheck`, `npm test` (9 tests) and
-`npm run build` with `@adanotch/kit` 0.4.1.
+actions, commands from outside, and a test suite. With `@adanotch/kit` 0.4.1 its typecheck, test (9 tests) and build
+scripts pass.
 
 Use it as a pattern for structure: a new extension gets its own id, permissions, views and tests. For an extension
 that needs data from a web service, add the `network:` permission and the error handling that
 `adanotch-extension-api` describes (catch `NetworkError`, `TimeoutError`, `PermissionError`, check `res.ok`, cache
 the last good result).
 
+## `package.json`
+
+The same as the project Adanotch creates for a new extension:
+
+- `name` (the folder's slug), `version` 0.1.0, `"private": true`, `"type": "module"`
+- scripts:
+  - `build`: bundles `src/index.ts` into `dist/index.js` as one IIFE for ES2020 with an inline source map
+  - `watch`: the build, again on every save
+  - `typecheck`: TypeScript on `src` (with `tsconfig.json`) and on `test` (with `test/tsconfig.json`), no output files
+  - `test`: Node's built-in test runner on `test/**/*.test.ts`
+  - `dev`, `lint`, `package`: Adanotch's own live reload, check and packaging, the last two after a build
+- dev dependencies: `@adanotch/kit` 0.4.1 or newer, the esbuild bundler, TypeScript, and Node's types
+
 ## `manifest.json`
 
 ```json
 {
-  "$schema": "./node_modules/@adanotch/kit/manifest.schema.json",
   "id": "local.example.water",
   "name": "Water",
   "version": "0.1.0",
@@ -30,32 +42,6 @@ the last good result).
     { "key": "goal", "type": "number", "label": "Daily goal", "default": 8, "unit": "glasses" },
     { "key": "showProgress", "type": "toggle", "label": "Show progress ring beside the notch", "default": false }
   ]
-}
-```
-
-## `package.json`
-
-```json
-{
-  "name": "adanotch-water",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "build": "esbuild src/index.ts --bundle --format=iife --target=es2020 --sourcemap=inline --outfile=dist/index.js",
-    "watch": "npm run build -- --watch",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
-    "test": "node --test \"test/**/*.test.ts\"",
-    "dev": "adanotch dev",
-    "lint": "npm run build && adanotch lint",
-    "package": "npm run build && adanotch build"
-  },
-  "devDependencies": {
-    "@adanotch/kit": "^0.4.1",
-    "@types/node": "^24.0.0",
-    "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
-  }
 }
 ```
 
@@ -122,7 +108,7 @@ function today(): string {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
+  return now.getFullYear() + "-" + month + "-" + day;
 }
 
 /** Today's count; a stored count from an earlier day starts over at zero. */
@@ -149,7 +135,7 @@ function view(ctx: Adanotch.Context<Settings>): Adanotch.View {
   return {
     compact: {
       leading: ui.icon("drop.fill", { tone }),
-      trailing: ctx.settings.showProgress ? ui.ring(percent(count, goal), { tone }) : ui.text(`${count}/${goal}`),
+      trailing: ctx.settings.showProgress ? ui.ring(percent(count, goal), { tone }) : ui.text(count + "/" + goal),
     },
     expanded: ui.stack(
       [
@@ -158,10 +144,10 @@ function view(ctx: Adanotch.Context<Settings>): Adanotch.View {
             ui.ring(percent(count, goal), { label: "Today", tone }),
             ui.stack(
               [
-                ui.text(`${count} of ${goal} glasses`, { style: "title" }),
+                ui.text(count + " of " + goal + " glasses", { style: "title" }),
                 done
                   ? ui.badge("Goal reached", { tone: "success", icon: "checkmark" })
-                  : ui.text(`${goal - count} to go`, { tone: "secondary" }),
+                  : ui.text(goal - count + " to go", { tone: "secondary" }),
               ],
               { spacing: 4 },
             ),
@@ -185,7 +171,7 @@ function view(ctx: Adanotch.Context<Settings>): Adanotch.View {
 
 AdanotchKit.activity<Settings>({
   setup(ctx) {
-    // `adanotch ext local.example.water add 2`, or adanotch://ext/local.example.water/add?data=2 from Shortcuts
+    // Commands come from Adanotch: its command line, or a Shortcuts link to this extension.
     AdanotchKit.events.on("command", ({ name, data }) => {
       const { count } = read(ctx);
       if (name === "add") write(ctx, count + (typeof data === "number" ? data : 1));
@@ -217,7 +203,7 @@ import { loadExtension } from "@adanotch/kit/testing";
 
 function todayKey(): string {
   const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 }
 
 test("starts at zero, beside the notch and in the card", async () => {

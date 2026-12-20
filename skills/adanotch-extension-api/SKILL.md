@@ -4,18 +4,18 @@ description: >
   This skill should be used whenever Claude writes, edits, debugs or explains code for an Adanotch extension: a
   TypeScript program that uses the `AdanotchKit` global or `@adanotch/kit`, has a `manifest.json` with `slots` and
   `permissions`, or is packaged as `.adanotchext`. Trigger phrases include "Adanotch extension", "Adanotch eklentisi",
-  "AdanotchKit", "`@adanotch/kit`", "adanotch dev", "adanotch lint", "manifest.json permissions", "compact slot",
+  "AdanotchKit", "`@adanotch/kit`", "Adanotch live reload", "lint warning in Adanotch", "manifest.json permissions", "compact slot",
   "notch extension", "çentik eklentisi", "ui.list", "notify.banner", "island.show", "loadExtension".
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   kit-version: "0.4.x"
 ---
 
 # Adanotch extension API
 
-Adanotch is a macOS notch ("island") app. A third-party extension is a TypeScript program bundled by esbuild into one
-IIFE JavaScript file. It runs in its own process on JavaScriptCore (no DOM, no Node, no `require`, no npm packages
-that need either) and draws a declarative view that Adanotch renders with its own design system.
+Adanotch is a macOS notch ("island") app. A third-party extension is a TypeScript program bundled into one IIFE
+JavaScript file. It runs in its own process on JavaScriptCore (no DOM, no Node, no `require`, no libraries that need
+either) and draws a declarative view that Adanotch renders with its own design system.
 
 Never invent an API. Everything an extension can call is in the `@adanotch/kit` types summarised here and in
 `references/`. When something is not listed, say it does not exist and suggest the closest real API, or that the
@@ -31,13 +31,13 @@ my-extension/
 ├── test/tsconfig.json   # "types": ["node"] for typechecking the tests
 ├── dist/index.js        # the build; what Adanotch runs
 ├── (icon image)         # optional; a square PNG in the folder root, packaged with the extension
-├── package.json         # devDependencies: @adanotch/kit, esbuild, typescript
+├── package.json         # dev dependencies: the kit, a bundler, TypeScript
 └── tsconfig.json        # "types": ["@adanotch/kit"], "lib": ["ES2020"], "strict": true, "noEmit": true
 ```
 
 - `manifest.main` points at the built bundle (`dist/index.js` in the official template), never at the `.ts` file.
-- Build: `esbuild src/index.ts --bundle --format=iife --target=es2020 --sourcemap=inline --outfile=dist/index.js`
-  (the test kit bundles the same way).
+- The build script bundles `src/index.ts` into `dist/index.js` as one IIFE for ES2020 with an inline source map (the
+  test kit bundles the same way).
 - Projects created by Adanotch's own project command already follow this shape; edit them in place.
 - Node 22.18+ is required for the test kit (it runs `.ts` tests natively).
 
@@ -138,19 +138,14 @@ each action, settings changes, network failures and missing permissions. API and
 
 ## What Claude does and what the user does
 
-Claude writes and edits the extension's files and, when the project's dependencies are already installed, may run
-the project's own `npm run typecheck`, `npm test` and `npm run build`. Claude does not install packages or tools,
-download files, change Adanotch's settings, or load, install or run an extension in Adanotch. For those steps, give
-the user the command or tell them which part of Adanotch handles it, and let them do it.
+Claude writes and edits the extension's files and, when the project is already set up, may run the project's own
+`typecheck`, `test` and `build` scripts. Claude does not add packages or tools to the user's Mac, fetch files,
+change Adanotch's preferences, or put an extension into Adanotch or run it there. Those steps stay with the user;
+point them to the project's scripts and Adanotch's documentation.
 
-Commands the user may run themselves, for reference:
-
-- `npm install`, then `npm run watch` (rebuilds `dist/index.js` on save)
-- `npm run dev` (Adanotch's live reload, which also prints the extension's `console` output)
-- `npm run lint` (Adanotch's check of the manifest, bundle size and permission/host mismatches; lint warnings are
-  real problems)
-- `npm run package` (writes `<name>-<version>.adanotchext`)
-- `adanotch ext <id> <command> [json]` (sends a `command` event to the running extension)
+The project's scripts, for reference: `watch` rebuilds `dist/index.js` on save; `dev` is Adanotch's live reload and
+prints the extension's `console` output; `lint` is Adanotch's check of the manifest, bundle size and permission/host
+mismatches (its warnings are real problems); `package` writes `<name>-<version>.adanotchext`.
 
 Claude cannot see the island. After changes, say what the user should check by hand in Adanotch.
 
@@ -161,4 +156,5 @@ Claude cannot see the island. After changes, say what the user should check by h
   in expanded, an icon in compact) rather than throwing out of `update()`.
 - Cache the last good result in `ctx.storage` so the island has something to show after a restart or offline.
 - Short, friendly copy. One `primary` button per view at most.
-- No secrets in code or `storage`: declare a `"type": "secret"` setting and read it with `AdanotchKit.secrets.get`.
+- Keep private values out of code and `storage`: declare a setting of type `"secret"` and read it with
+  `AdanotchKit.secrets.get`.

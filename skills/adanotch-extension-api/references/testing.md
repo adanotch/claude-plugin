@@ -1,6 +1,6 @@
 # Testing with `@adanotch/kit/testing`
 
-`loadExtension` bundles `src/index.ts` with esbuild (IIFE, es2020, inline source map — like `npm run build`) and runs
+`loadExtension` bundles `src/index.ts` (IIFE, ES2020, inline source map, like the build script) and runs
 it under Node 22.18+ on Adanotch's own runtime. Adanotch's side is played by mocks and a fake clock.
 
 ```ts
@@ -14,19 +14,19 @@ test("shows the temperature", async () => {
 });
 ```
 
-Run: `node --test "test/**/*.test.ts"` (the `npm test` script).
+The project's `test` script runs these with Node's built-in test runner.
 
 ## LoadOptions
 
 | Option | Default | |
 | --- | --- | --- |
 | `root` | cwd | extension folder |
-| `entry` | `src/index.ts` | bundled with esbuild |
+| `entry` | `src/index.ts` | bundled like the build script |
 | `script` | — | an already built bundle instead of `entry` |
 | `manifest` | `manifest.json` in root | override for a test |
 | `permissions` | all of the manifest's | **leave some out to test PermissionError paths** |
 | `settings` | manifest defaults | overrides |
-| `secrets` | `{}` | for `secrets.get` |
+| `secrets` | `{}` | values for `secrets.get` |
 | `storage` | `{}` | initial storage |
 | `clipboard` | `null` | what `readText` returns unless mocked |
 | `mocks` | `system.online → true`, `system.appearance → "dark"` | see below |
@@ -91,7 +91,7 @@ assert.match(request?.url ?? "", /latitude=39\.93/);
 
 Typechecking tests: the kit's globals (`console`, `URL`, `Response`…) clash with Node's, so tests get their own
 `test/tsconfig.json` with `"types": ["node"]`, `"module": "NodeNext"`, `"allowImportingTsExtensions": true`, and the
-extension's `tsconfig.json` includes only `src`. The template's script: `"typecheck": "tsc --noEmit && tsc --noEmit -p test"`.
+extension's `tsconfig.json` includes only `src`. The `typecheck` script checks both.
 
 An extension that calls a permissioned API in `update()` without catching fails to load without the permission;
 the template tests that with `await assert.rejects(loadExtension({ permissions: [] }), /PermissionError/)`. Catching

@@ -30,8 +30,8 @@ with `console`.
 
 ## Version compatibility
 
-`adanotchVersion` in the manifest is the oldest Adanotch app the extension supports. `@adanotch/kit`'s
-`package.json › adanotch.minimumAppVersion` is the oldest app that implements the API in those types.
+`adanotchVersion` in the manifest is the oldest Adanotch app the extension supports. Each `@adanotch/kit` release
+also names the oldest app that implements the API in its types.
 
 | Added in | What | On an older app |
 | --- | --- | --- |
@@ -47,5 +47,5 @@ Rules:
 2. Feature-detect newer functions: `typeof AdanotchKit.notify.banner === "function"`,
    `typeof AdanotchKit.island.open === "function"`.
 3. Remove deprecated manifest keys `triggers` and `priority`.
-4. When the user's project uses a newer `@adanotch/kit` than 0.4.x (see its version in `package.json`), tell the
+4. When the user's project uses a newer `@adanotch/kit` than 0.4.x, tell the
    user this reference may be behind and check uncertain API use with them.

@@ -1,7 +1,7 @@
 # manifest.json
 
-JSON Schema: `node_modules/@adanotch/kit/manifest.schema.json`. Put `"$schema": "./node_modules/@adanotch/kit/manifest.schema.json"`
-at the top for editor completion. `additionalProperties` is false: unknown keys are errors.
+The kit ships a JSON Schema of this file (`manifest.schema.json`) that editors can use for completion. Unknown keys
+are errors.
 
 ## Required fields
 
@@ -42,22 +42,21 @@ Each item: `{ key, type, label, default?, options?, unit? }`, no other keys.
 | `multiselect` | string[] of option values | `options` required |
 | `color` | `"#RRGGBB"` | |
 | `date` | ms since 1970 | |
-| `secret` | **no default** | API tokens; kept in the Keychain, **not** in `ctx.settings`. Read with `await AdanotchKit.secrets.get(key)` (null until set). |
+| `secret` | **no default** | A private value such as an access key for a web service. Adanotch keeps it out of `ctx.settings`; read it with `await AdanotchKit.secrets.get(key)` (null until the user sets it). |
 
-Every non-secret setting **must** have a `default`. Values arrive typed in `ctx.settings`; type them:
+Every setting except those of type `secret` **must** have a `default`. Values arrive typed in `ctx.settings`; type them:
 
 ```ts
 type Settings = { city: string; units: "metric" | "imperial"; showFeelsLike: boolean };
 AdanotchKit.activity<Settings>({ ... });
 ```
 
-`adanotch lint` fails when code calls `secrets.get("x")` and no `secret` setting has key `x`.
+Adanotch's `lint` fails when code calls `secrets.get("x")` and no `secret` setting has key `x`.
 
 ## Example
 
 ```json
 {
-  "$schema": "./node_modules/@adanotch/kit/manifest.schema.json",
   "id": "com.example.weather",
   "name": "Weather",
   "version": "1.0.0",
@@ -86,7 +85,7 @@ AdanotchKit.activity<Settings>({ ... });
 
 ## Packaging (.adanotchext)
 
-`npm run package` (Adanotch's build command) zips `manifest.json`, the `main` script, the extension's icon image and `signature` (when
+The project's `package` script (Adanotch's build command) zips `manifest.json`, the `main` script, the extension's icon image and `signature` (when
 present) — nothing else. The icon is optional: a square PNG image whose base name is `icon`, beside `manifest.json`.
 Source, tests and `node_modules` are not shipped. The bundle may be at most 4 MB (warning above 1 MB). Signed
 packages carry an Ed25519 signature over `SHA256(manifest.json) || SHA256(bundle)`.

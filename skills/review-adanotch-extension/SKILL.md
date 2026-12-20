@@ -2,12 +2,12 @@
 name: review-adanotch-extension
 description: >
   This skill should be used when the user wants an existing Adanotch extension checked, fixed up or shipped: "review
-  my Adanotch extension", "eklentimi incele", "is this extension ready to publish", "why does adanotch lint warn",
-  "my extension gets stopped", "package as .adanotchext", "adanotch build", "yayına hazırla",
+  my Adanotch extension", "eklentimi incele", "is this extension ready to publish", "why does the lint check warn",
+  "my extension gets stopped", "package as .adanotchext", "yayına hazırla",
   "/review-adanotch-extension". It audits manifest, permissions, view, runtime limits, compatibility, privacy and
   tests, fixes what the user approves, and produces the `.adanotchext` package.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Review and package an Adanotch extension
@@ -19,17 +19,11 @@ Load the `adanotch-extension-api` skill first; judge everything against it. Repl
 Read `manifest.json`, `package.json`, both `tsconfig.json` files and every file under `src/` and `test/`. Note the
 `@adanotch/kit` version in `package.json`; if it is newer than 0.4.x, say the API reference may be behind.
 
-When the dependencies are already installed (`node_modules` exists) and a shell is available, run the project's own
-scripts and keep the output for the report:
+When the project is already set up (its dependencies folder exists) and a shell is available, run the project's
+own `typecheck`, `test` and `build` scripts and keep the output for the report.
 
-```sh
-npm run typecheck
-npm test
-npm run build
-```
-
-Do not install packages or tools to make these run. When they can't run, list them for the user to run, together
-with `npm run lint` (Adanotch's own check), and ask for the output.
+Do not add packages or tools to make them run. When they can't run, ask the user to run them, together with the
+`lint` script (Adanotch's own check), and to share the output.
 
 ## 2. Check
 
@@ -55,9 +49,9 @@ Ask before changing files, unless the user already asked for fixes. When fixing:
 When there are no blockers left and the user wants to ship:
 
 1. Bump `version` in `manifest.json` (and `package.json`); ask which part (patch / minor / major) when unclear.
-2. Tell the user to run `npm run package`, which builds and writes `<name>-<version>.adanotchext` containing only
+2. Point the user to the project's `package` script, which builds and writes `<name>-<version>.adanotchext` containing only
    `manifest.json`, the `main` bundle, the icon image and `signature`.
-3. List what to check by hand in Adanotch after they install it there themselves: compact fits beside the notch,
+3. List what to check by hand once they try it in Adanotch themselves: compact fits beside the notch,
    card layout, the permission prompt text, error states.
 
-Building, installing and sharing the package are the user's steps; never publish, upload or push anything.
+Building, trying and sharing the package are the user's steps; never publish, upload or push anything.

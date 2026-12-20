@@ -18,19 +18,18 @@ meeting", "review my Adanotch extension and package it".
 
 ## What this plugin runs, sends and fetches
 
-Nothing of its own. The plugin is three skills (Markdown instructions) and a Markdown example; it has no hooks, MCP
-servers, scripts or commands, and it sends no data anywhere.
+Nothing of its own. The plugin is three skills (Markdown instructions) and a Markdown example, and it sends no data
+anywhere.
 
-With these skills, Claude reads and writes files in the extension folder you point it at. When that project's
-dependencies are already installed, Claude may run the project's own `npm run typecheck`, `npm test` and
-`npm run build` to check its work; the tests run with mocked answers and make no network requests. Claude does not
-install packages or tools, download files, change Adanotch's settings, or install or load extensions into Adanotch:
-the skills give you those commands to run yourself.
+With these skills, Claude reads and writes files in the extension folder you point it at. When that project is
+already set up on your Mac, Claude may run the project's own typecheck, test and build scripts to check its work;
+the tests run with mocked answers and make no network requests. Claude does not add packages or tools to your Mac,
+fetch files, change Adanotch's preferences, or put extensions into Adanotch: those steps stay with you.
 
 ## Requirements
 
 - Node 22.18+ for an extension project's tests, as `@adanotch/kit` requires
-- The Adanotch app, to try and install the extensions you write
+- The Adanotch app, to try the extensions you write
 
 ## Keeping it current
 

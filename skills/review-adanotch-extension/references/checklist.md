@@ -5,18 +5,19 @@
 - [ ] Matches the manifest rules in the API skill's `references/manifest.md`; no unknown keys.
 - [ ] `id` reverse-DNS, lowercase, 3+ parts, stable (changing it loses the user's settings and storage).
 - [ ] `version` SemVer and bumped for a release; `adanotchVersion` set to the oldest app actually supported.
-- [ ] `main` points at the built `.js` bundle, and it exists after `npm run build`.
+- [ ] `main` points at the built `.js` bundle, and it exists after the build script runs.
 - [ ] `slots` lists only what the code renders (`compact` only if it sets `view.compact`).
 - [ ] `refresh`: network extensions use `"manual"` or ≥ a few minutes; nothing faster than the data changes.
-- [ ] Every non-secret setting has a `default`; `select`/`multiselect` have `options`; the `default` is one of them.
-- [ ] Tokens and passwords are `"type": "secret"` settings, read with `AdanotchKit.secrets.get`, never hard-coded,
+- [ ] Every setting except `secret` ones has a `default`; `select`/`multiselect` have `options`; the `default` is one of them.
+- [ ] Private values (access keys for web services) are settings of type `"secret"`, read with
+      `AdanotchKit.secrets.get`, never hard-coded,
       never in `storage` or `console`.
 - [ ] Deprecated `triggers` / `priority` removed.
 - [ ] `description` says plainly what the extension does and, if it sends data anywhere, what and where.
 
 ## Permissions (least privilege)
 
-- [ ] Each permission is used by the code (`adanotch lint` warns on unused ones: users see every permission asked).
+- [ ] Each permission is used by the code (Adanotch's `lint` warns on unused ones: users see every permission asked).
 - [ ] Every API and event used has its permission (lint warns; at runtime it's a `PermissionError`).
 - [ ] `network:` hosts are as narrow as possible (`api.example.com`, not `example.com`, unless subdomains are needed);
       every fetched host and every `ui.image` host is declared.
@@ -37,7 +38,7 @@
 - [ ] Last good data cached in `storage` (well under 512 KB) and shown on start/offline.
 - [ ] `open(url)` and `island.open()` are only called from `onAction` (user gesture within 10 s).
 - [ ] Banners ≤ 6/min, sounds ≤ 1/s, island activities ≤ 8 and hidden when done.
-- [ ] No DOM/Node APIs (`window`, `document`, `localStorage`, `process`, `Buffer`, `require`, WebSocket) and no npm
+- [ ] No DOM/Node APIs (`window`, `document`, `localStorage`, `process`, `Buffer`, `require`, WebSocket) and no library
       dependency that needs them; bundle well under 1 MB.
 
 ## View
@@ -62,7 +63,7 @@
 ## Privacy
 
 - [ ] Nothing the user copies, plays, schedules or types leaves the Mac unless that is the stated purpose.
-- [ ] `console` logs carry no user content or tokens.
+- [ ] `console` logs carry no user content or private values.
 
 ## Tests
 
@@ -73,7 +74,7 @@
 
 ## Package
 
-- [ ] The user's `npm run lint` output (Adanotch's own check) shows no errors and no unexplained warnings.
-- [ ] `npm run package` (run by the user) produces `<name>-<version>.adanotchext`; the icon image is included if the
+- [ ] The user's `lint` output (Adanotch's own check) shows no errors and no unexplained warnings.
+- [ ] The `package` script (run by the user) produces `<name>-<version>.adanotchext`; the icon image is included if the
       extension has one.
 - [ ] `.gitignore` excludes `node_modules/`, `dist/`, `*.adanotchext`.

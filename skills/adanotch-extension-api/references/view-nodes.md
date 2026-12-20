@@ -14,7 +14,7 @@ Types used below: `Tone = "default" | "secondary" | "accent" | "success" | "warn
 | `ui.markdown(value, { tone? })` | Only **bold**, *italic*, `code`, [links](https://…). |
 | `ui.icon(name, { tone? })` C | SF Symbol. |
 | `ui.image(src, { shape?: "rounded"\|"circle", size? })` | HTTPS only, from a `network:` host; size 16–120, default 40. |
-| `ui.pet(id, pose, { size? })` C | `id`: an installed pet, `"lokum"`, or `"active"` (the user's choice). Poses below. |
+| `ui.pet(id, pose, { size? })` C | `id`: a pet the user has, `"lokum"`, or `"active"` (the user's choice). Poses below. |
 | `ui.swatch(color, { size? })` | `#RGB`/`#RRGGBB`; 12–48, default 20. The only raw colour. |
 | `ui.badge(text, { tone?, dot?, live?, icon?, filled? })` C | One or two words. `live` = pulsing dot; `filled` for one standout badge. |
 | `ui.alert(title, { message?, tone?, variant?: "ghost"\|"tinted"\|"border", button?: { label, action, value? } })` | ⚠ needs kit 0.2.0 app. Not for compact. |
@@ -93,7 +93,7 @@ A clickable list with row buttons:
 ui.scroll(
   ui.list(items.map((pr) => ({
     title: pr.title,
-    subtitle: `${pr.repo}#${pr.number}`,
+    subtitle: pr.repo + "#" + pr.number,
     icon: "arrow.triangle.pull",
     trailing: pr.age,
     action: "open",

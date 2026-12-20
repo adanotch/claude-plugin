@@ -6,7 +6,7 @@ description: >
   .adanotchext", "make a notch extension for …", "/new-adanotch-extension". It turns the idea into the source files
   of a TypeScript extension project (manifest, src/index.ts, tests, package.json, tsconfig) with tests.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Create a new Adanotch extension
@@ -17,13 +17,9 @@ identifiers and manifest text in English unless the user asks otherwise.
 
 ## Scope
 
-This skill writes and edits files in the user's extension folder. It does not:
-
-- install packages (`npm install`, `npx`, global installs) or tools such as the `adanotch` command
-- download templates or other files
-- change Adanotch settings, or load, install or run an extension inside Adanotch
-
-Those are the user's steps. Give them the exact commands to run and let them run them.
+This skill writes and edits files in the user's extension folder. It does not add packages or tools to the user's
+Mac, fetch templates or other files, change Adanotch's preferences, or put an extension into Adanotch or run it
+there. Those are the user's steps.
 
 ## 1. Pin down the idea (ask only what is unclear)
 
@@ -34,7 +30,8 @@ Settle these before writing files, with one short round of questions at most:
 - **Where the data comes from**: the extension's own state, Adanotch data (battery, media, calendar, clipboard…), or
   a web service the user names.
 - **What the user can do**: buttons, toggles, text input, list rows.
-- **Settings** the user should control, and whether an API token is needed (→ a `secret` setting).
+- **Settings** the user should control, and whether a private value such as an access key for a web service is
+  needed (a setting of type `"secret"`).
 - **Oldest Adanotch to support**. Default to the current kit's features only when the user targets the latest app;
   otherwise avoid `alert`, `card`, `iconBadge`, newer pet poses and `notify.banner` (or feature-detect them).
 
@@ -54,8 +51,8 @@ place. Otherwise write these files, modelled on `references/water-example.md`:
 
 | File | Content |
 | --- | --- |
-| `manifest.json` | `$schema` line, all required fields, `main: "dist/index.js"`, `adanotchVersion: ">=0.1.0"` (or newer when newer APIs are used) |
-| `package.json` | `"type": "module"`, `"private": true`, scripts `build`, `watch`, `typecheck`, `test`, `dev`, `lint`, `package` as in the example; devDependencies `@adanotch/kit`, `esbuild`, `typescript`, `@types/node` |
+| `manifest.json` | all required fields, `main: "dist/index.js"`, `adanotchVersion: ">=0.1.0"` (or newer when newer APIs are used) |
+| `package.json` | as described in the example: module type, private, the seven scripts, and the kit, a bundler, TypeScript and Node's types as dev dependencies |
 | `tsconfig.json` | `"types": ["@adanotch/kit"]`, `lib: ["ES2020"]`, `strict`, `noEmit`, `isolatedModules`, `include: ["src"]` |
 | `test/tsconfig.json` | `"types": ["node"]`, `NodeNext`, `allowImportingTsExtensions`, `include: ["."]` |
 | `src/index.ts` | typed `Settings`, one `AdanotchKit.activity<Settings>({...})` call |
@@ -65,7 +62,7 @@ place. Otherwise write these files, modelled on `references/water-example.md`:
 
 Code structure for `src/index.ts`:
 
-1. `type Settings = {...}` matching the manifest's non-secret settings.
+1. `type Settings = {...}` matching the manifest's settings, except those of type `"secret"`.
 2. State in `ctx.storage` (what must survive a restart) or module-level variables (what may not).
 3. Small pure view functions for compact, expanded and error states.
 4. For a web service: a `load(ctx)` that catches `NetworkError` / `TimeoutError` / `PermissionError`, checks
@@ -78,26 +75,20 @@ compact to one or two small nodes.
 
 ## 3. Check
 
-When the project's dependencies are already installed (a `node_modules` folder exists) and a shell is available,
-run the project's own scripts and fix every error before saying the extension is ready:
+When the project is already set up on the user's Mac (its dependencies folder exists) and a shell is available,
+run the project's own `typecheck`, `test` and `build` scripts and fix every error before saying the extension is
+ready.
 
-```sh
-npm run typecheck
-npm test
-npm run build
-```
-
-When they are not installed, do not install them. Tell the user to run `npm install` themselves and then the three
-commands above, and offer to fix whatever fails.
+When it is not set up, leave that to the user: ask them to set it up and run those three scripts, and offer to fix
+whatever fails.
 
 ## 4. Hand over
 
 Tell the user, briefly:
 
 - what the extension shows and does, and the permissions it asks for
-- the commands to run themselves: `npm install`, `npm test`, `npm run build`, and Adanotch's own checks
-  (`npm run lint`, which calls the Adanotch command) if they have it set up
-- that trying it live and installing it happen in the Adanotch app, as Adanotch's documentation describes
+- the scripts to run themselves: `test`, `build`, and `lint` (Adanotch's own check)
+- that trying it live happens in the Adanotch app, as Adanotch's documentation describes
 - what to check by hand (Claude cannot see the island): compact fits beside the notch, the card layout, the error
   states
 - that the `review-adanotch-extension` skill can check it before they share it.
