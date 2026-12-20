@@ -13,7 +13,7 @@ at the top for editor completion. `additionalProperties` is false: unknown keys 
 | `adanotchVersion` | Adanotch app versions the extension supports; the template writes a range | `">=0.1.0"` |
 | `main` | The built script, relative to the manifest, ends in `.js` | `"dist/index.js"` |
 | `slots` | At least one of `compact`, `expanded`, `hud` | `["compact", "expanded"]` |
-| `permissions` | Array (may be empty); see the permission table in SKILL.md | `["network:api.open-meteo.com"]` |
+| `permissions` | Array (may be empty); see the permission table in SKILL.md | `["network:api.example.com"]` |
 
 `hud` is accepted by the validator but undocumented in the kit; prefer `compact` and `expanded`.
 
@@ -66,7 +66,7 @@ AdanotchKit.activity<Settings>({ ... });
   "description": "Current temperature beside the notch.",
   "author": "Example",
   "slots": ["compact", "expanded"],
-  "permissions": ["network:api.open-meteo.com"],
+  "permissions": ["network:api.example.com"],
   "refresh": "15m",
   "settings": [
     { "key": "city", "type": "text", "label": "City", "default": "Istanbul" },
@@ -86,7 +86,7 @@ AdanotchKit.activity<Settings>({ ... });
 
 ## Packaging (.adanotchext)
 
-`adanotch build` zips `manifest.json`, the `main` script, the extension's icon image and `signature` (when
+`npm run package` (Adanotch's build command) zips `manifest.json`, the `main` script, the extension's icon image and `signature` (when
 present) — nothing else. The icon is optional: a square PNG image whose base name is `icon`, beside `manifest.json`.
 Source, tests and `node_modules` are not shipped. The bundle may be at most 4 MB (warning above 1 MB). Signed
 packages carry an Ed25519 signature over `SHA256(manifest.json) || SHA256(bundle)`.

@@ -7,7 +7,7 @@ description: >
   "AdanotchKit", "`@adanotch/kit`", "adanotch dev", "adanotch lint", "manifest.json permissions", "compact slot",
   "notch extension", "çentik eklentisi", "ui.list", "notify.banner", "island.show", "loadExtension".
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   kit-version: "0.4.x"
 ---
 
@@ -18,8 +18,8 @@ IIFE JavaScript file. It runs in its own process on JavaScriptCore (no DOM, no N
 that need either) and draws a declarative view that Adanotch renders with its own design system.
 
 Never invent an API. Everything an extension can call is in the `@adanotch/kit` types summarised here and in
-`references/`. When something is not listed, say it does not exist and suggest the closest real API, or a feature
-request at https://github.com/adanotch/kit/issues.
+`references/`. When something is not listed, say it does not exist and suggest the closest real API, or that the
+user ask the Adanotch maintainers for it.
 
 ## Project shape
 
@@ -38,8 +38,7 @@ my-extension/
 - `manifest.main` points at the built bundle (`dist/index.js` in the official template), never at the `.ts` file.
 - Build: `esbuild src/index.ts --bundle --format=iife --target=es2020 --sourcemap=inline --outfile=dist/index.js`
   (the test kit bundles the same way).
-- The official template is `template/` in github.com/adanotch/kit-examples; `extensions/` there holds complete
-  examples (battery-health, world-clock, quick-list, github-hub). Match their conventions.
+- Projects created by Adanotch's own project command already follow this shape; edit them in place.
 - Node 22.18+ is required for the test kit (it runs `.ts` tests natively).
 
 ## The lifecycle
@@ -137,18 +136,21 @@ Adanotch's real runtime with mocked answers and a fake clock. Every extension sh
 each action, settings changes, network failures and missing permissions. API and patterns:
 `references/testing.md`.
 
-## Developer loop (the `adanotch` CLI ships with the app)
+## What Claude does and what the user does
 
-1. Turn on **Settings › Developer › Developer mode** in Adanotch; install the `adanotch` command from **Terminal
-   Command** on the same page if it is missing.
-2. `adanotch init <folder>` (or Settings › Developer › New extension) creates a project from the official template.
-3. `npm run watch` rebuilds `dist/index.js` on save; `adanotch dev` loads the folder into Adanotch, reloads on every
-   build (over `127.0.0.1:41920`) and streams `console` output to the terminal. Without developer mode, a folder can
-   be loaded with Settings › Extensions › Load Folder.
-4. `adanotch ext <id> <command> [json]` sends a `command` event to the running extension.
-5. `adanotch lint [folder]` checks the manifest, bundle size and permission/host mismatches.
-6. `adanotch build [folder] [--out file]` writes `<name>-<version>.adanotchext` to share or install via
-   Settings › Extensions › Install extension…
+Claude writes and edits the extension's files and, when the project's dependencies are already installed, may run
+the project's own `npm run typecheck`, `npm test` and `npm run build`. Claude does not install packages or tools,
+download files, change Adanotch's settings, or load, install or run an extension in Adanotch. For those steps, give
+the user the command or tell them which part of Adanotch handles it, and let them do it.
+
+Commands the user may run themselves, for reference:
+
+- `npm install`, then `npm run watch` (rebuilds `dist/index.js` on save)
+- `npm run dev` (Adanotch's live reload, which also prints the extension's `console` output)
+- `npm run lint` (Adanotch's check of the manifest, bundle size and permission/host mismatches; lint warnings are
+  real problems)
+- `npm run package` (writes `<name>-<version>.adanotchext`)
+- `adanotch ext <id> <command> [json]` (sends a `command` event to the running extension)
 
 Claude cannot see the island. After changes, say what the user should check by hand in Adanotch.
 

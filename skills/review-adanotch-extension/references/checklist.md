@@ -2,7 +2,7 @@
 
 ## Manifest
 
-- [ ] Validates against `node_modules/@adanotch/kit/manifest.schema.json`; no unknown keys.
+- [ ] Matches the manifest rules in the API skill's `references/manifest.md`; no unknown keys.
 - [ ] `id` reverse-DNS, lowercase, 3+ parts, stable (changing it loses the user's settings and storage).
 - [ ] `version` SemVer and bumped for a release; `adanotchVersion` set to the oldest app actually supported.
 - [ ] `main` points at the built `.js` bundle, and it exists after `npm run build`.
@@ -73,6 +73,7 @@
 
 ## Package
 
-- [ ] `npm run build` then `adanotch lint .` shows no errors and no unexplained warnings.
-- [ ] `adanotch build .` produces `<name>-<version>.adanotchext`; the icon image included if the extension has one.
+- [ ] The user's `npm run lint` output (Adanotch's own check) shows no errors and no unexplained warnings.
+- [ ] `npm run package` (run by the user) produces `<name>-<version>.adanotchext`; the icon image is included if the
+      extension has one.
 - [ ] `.gitignore` excludes `node_modules/`, `dist/`, `*.adanotchext`.

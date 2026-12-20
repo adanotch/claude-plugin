@@ -47,5 +47,5 @@ Rules:
 2. Feature-detect newer functions: `typeof AdanotchKit.notify.banner === "function"`,
    `typeof AdanotchKit.island.open === "function"`.
 3. Remove deprecated manifest keys `triggers` and `priority`.
-4. When in doubt about which app version shipped a feature, read `node_modules/@adanotch/kit/CHANGELOG.md` in the
-   user's project; it is the source of truth.
+4. When the user's project uses a newer `@adanotch/kit` than 0.4.x (see its version in `package.json`), tell the
+   user this reference may be behind and check uncertain API use with them.

@@ -10,30 +10,27 @@ Works in Claude Code (terminal) and the Claude desktop app.
 | Skill | Use it to |
 | --- | --- |
 | `adanotch-extension-api` | Loaded automatically whenever Claude works on extension code. The whole API: manifest and settings, the 14 permissions and their risk, all 32 view nodes and what fits beside the notch, events, storage, fetch, banners, test kit, runtime limits and which features need a newer Adanotch. |
-| `new-adanotch-extension` | Turn an idea into a working project: manifest, `src/index.ts`, tests, `package.json`, `tsconfig.json`. Includes a complete, tested example extension, file by file. |
-| `review-adanotch-extension` | Audit an extension before release (manifest, least-privilege permissions, 200 ms turns, compact slot, version compatibility, privacy, tests), fix what you approve, and build the `.adanotchext`. |
+| `new-adanotch-extension` | Turn an idea into the files of an extension project: manifest, `src/index.ts`, tests, `package.json`, `tsconfig.json`. Includes a complete, tested example extension, file by file. |
+| `review-adanotch-extension` | Audit an extension before release (manifest, least-privilege permissions, 200 ms turns, compact slot, version compatibility, privacy, tests), fix what you approve, and prepare the release. |
 
-Try: "Adanotch için GitHub PR'larımı gösteren bir eklenti yap", "create an Adanotch extension that shows my next
+Try: "Adanotch için pil durumumu gösteren bir eklenti yap", "create an Adanotch extension that shows my next
 meeting", "review my Adanotch extension and package it".
 
 ## What this plugin runs, sends and fetches
 
-The plugin contains only skills (Markdown instructions) and an example extension project. It has no hooks, no MCP
-servers and no scripts of its own, and it sends no data anywhere.
+Nothing of its own. The plugin is three skills (Markdown instructions) and a Markdown example; it has no hooks, MCP
+servers, scripts or commands, and it sends no data anywhere.
 
-When you ask for it, Claude may run these commands in your extension folder, on your machine: `npm install` (fetches
-`@adanotch/kit`, `esbuild`, `typescript` and `@types/node` from the npm registry), `npm run typecheck`, `npm test`
-(runs your extension under Node with mocked network answers; tests make no real requests), `npm run build`, and the
-Adanotch app's own CLI: `adanotch init` (downloads the official template from github.com/adanotch/kit-examples),
-`adanotch dev` (pushes your build to the Adanotch app on `127.0.0.1:41920`), `adanotch lint` and `adanotch build`
-(write a `.adanotchext` file next to your project). Nothing is published or uploaded without your explicit request.
+With these skills, Claude reads and writes files in the extension folder you point it at. When that project's
+dependencies are already installed, Claude may run the project's own `npm run typecheck`, `npm test` and
+`npm run build` to check its work; the tests run with mocked answers and make no network requests. Claude does not
+install packages or tools, download files, change Adanotch's settings, or install or load extensions into Adanotch:
+the skills give you those commands to run yourself.
 
 ## Requirements
 
-- Node 22.18+ (the kit's test harness)
-- The Adanotch app with Settings › Developer › Developer mode on (the `adanotch` command installs from Terminal
-  Command on the same page), for `adanotch dev`, `adanotch lint` and
-  `adanotch build`
+- Node 22.18+ for an extension project's tests, as `@adanotch/kit` requires
+- The Adanotch app, to try and install the extensions you write
 
 ## Keeping it current
 

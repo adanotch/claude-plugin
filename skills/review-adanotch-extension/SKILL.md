@@ -7,7 +7,7 @@ description: >
   "/review-adanotch-extension". It audits manifest, permissions, view, runtime limits, compatibility, privacy and
   tests, fixes what the user approves, and produces the `.adanotchext` package.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Review and package an Adanotch extension
@@ -16,17 +16,20 @@ Load the `adanotch-extension-api` skill first; judge everything against it. Repl
 
 ## 1. Read the project
 
-Read `manifest.json`, `package.json`, both `tsconfig.json` files, every file under `src/` and `test/`, and, when present,
-`node_modules/@adanotch/kit/package.json` (installed kit version) and its `CHANGELOG.md`.
+Read `manifest.json`, `package.json`, both `tsconfig.json` files and every file under `src/` and `test/`. Note the
+`@adanotch/kit` version in `package.json`; if it is newer than 0.4.x, say the API reference may be behind.
 
-Run what is available, in this order, and keep the output for the report:
+When the dependencies are already installed (`node_modules` exists) and a shell is available, run the project's own
+scripts and keep the output for the report:
 
 ```sh
-npm run typecheck   # or: npx tsc --noEmit && npx tsc --noEmit -p test
+npm run typecheck
 npm test
 npm run build
-adanotch lint .     # the Adanotch app's CLI; skip with a note when it isn't on PATH
 ```
+
+Do not install packages or tools to make these run. When they can't run, list them for the user to run, together
+with `npm run lint` (Adanotch's own check), and ask for the output.
 
 ## 2. Check
 
@@ -45,17 +48,16 @@ Ask before changing files, unless the user already asked for fixes. When fixing:
 
 - keep each fix minimal and in the project's style
 - add or update a test for every behaviour fix
-- re-run typecheck, tests, build and lint, and report the new results
+- re-run typecheck, tests and build when they could run before, and report the new results
 
-## 4. Package
+## 4. Prepare the release
 
-When there are no blockers left and the user wants a package:
+When there are no blockers left and the user wants to ship:
 
-1. Bump `version` in `manifest.json` (and `package.json`) if the user is shipping a new release; ask which part
-   (patch / minor / major) when unclear.
-2. `npm run build` then `adanotch build . [--out <file>]` → `<name>-<version>.adanotchext` containing only
+1. Bump `version` in `manifest.json` (and `package.json`); ask which part (patch / minor / major) when unclear.
+2. Tell the user to run `npm run package`, which builds and writes `<name>-<version>.adanotchext` containing only
    `manifest.json`, the `main` bundle, the icon image and `signature`.
-3. Tell the user how to try it: Settings › Extensions › Install extension…, and what to check by hand (compact fits
-   beside the notch, card layout, permission prompt text, error state offline).
+3. List what to check by hand in Adanotch after they install it there themselves: compact fits beside the notch,
+   card layout, the permission prompt text, error states.
 
-Never publish, upload or push anything without the user's explicit go-ahead.
+Building, installing and sharing the package are the user's steps; never publish, upload or push anything.
