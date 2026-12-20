@@ -1,0 +1,13 @@
+{
+  "name": "adanotch-extension-dev",
+  "displayName": "Adanotch Extension Dev",
+  "version": "0.1.0",
+  "description": "Write, test, review and package Adanotch extensions (TypeScript + @adanotch/kit) with Claude: the full extension API, a scaffold for new extensions and a pre-release review.",
+  "author": {
+    "name": "Berat Azgün"
+  },
+  "homepage": "https://www.adanotch.com/docs/en",
+  "repository": "https://github.com/adanotch/claude-plugin",
+  "license": "MIT",
+  "keywords": ["adanotch", "extension", "macos", "notch", "typescript", "adanotch-kit"]
+}
